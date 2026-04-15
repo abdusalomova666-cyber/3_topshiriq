@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifoxona Navbat Tizimi | DApp</title>
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@4.8.0/dist/web3.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i data-lucide="activity"></i> Hospital<span>Queue</span>
+        </div>
+        <button id="connectBtn" class="btn" onclick="connectWallet()">
+            Hamyonni ulanish
+        </button>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Aqlli Shifoxona Navbati</h1>
+            <p>Smart-kontrakt orqali navbat oling, to'lovni avtomatik klinika rahbariga tushiring hamda VIP navbat imtiyozidan foydalaning.</p>
+        </div>
+
+        <div class="info-card">
+            <div class="info-row">
+                <span class="label">Sizning Addresingiz:</span>
+                <span class="value" id="walletAddress" style="color: var(--primary);">Ulanmagan</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Jami to'lagan balansingiz:</span>
+                <span class="value" id="patientBalance">0 ETH</span>
+            </div>
+        </div>
+
+        <div class="grid">
+            
+            <!-- Book Appointment Card -->
+            <div class="card card-action">
+                <h2><i data-lucide="calendar-plus"></i> Navbat Olish (To'lov)</h2>
+                <div class="desc">
+                    Oddiy navbat uchun kamida <b>0.01 ETH</b> yoki VIP tezkor navbat uchun <b>0.05+ ETH</b> yuboring.
+                </div>
+                
+                <div class="input-group">
+                    <input type="number" id="ethAmount" placeholder="Masalan: 0.02" step="0.01">
+                    <span class="currency">ETH</span>
+                </div>
+                
+                <button class="btn btn-primary" onclick="bookAppointment()" id="bookBtn">
+                    Navbat band qilish (To'lash)
+                </button>
+            </div>
+
+            <!-- Specific Address Card -->
+            <div class="card card-action">
+                <h2><i data-lucide="user-check"></i> Maxsus Bemor (Shartli)</h2>
+                <div class="desc">
+                    Ushbu funksiya "faqat ruxsat berilgan aniq adresdan" to'lov qabul qiladi (Custom Require).
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" id="allowedAddress" placeholder="Ruxsat berilgan yagona adres...">
+                </div>
+                
+                <button class="btn btn-secondary" onclick="specialTreatment()">
+                    Maxsus To'lov yuborish
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Admin Card -->
+        <div class="card admin-card">
+            <h2><i data-lucide="shield"></i> Admin Boshqaruvi (OnlyOwner)</h2>
+            <div class="desc">
+                Shifoxona egasi (Smart-kontrakt egasi) yig'ilgan to'lovlarni yechib olishi mumkin.
+            </div>
+            
+            <button class="btn btn-danger" onclick="withdrawFunds()">
+                Kontraktdagi Pularni Yechish
+            </button>
+        </div>
+
+        <div class="logs">
+            <h3><i data-lucide="terminal"></i> Tranzaksiya Holati</h3>
+            <div id="txStatus">Bu yerda ma'lumotlar ko'rsatiladi...</div>
+        </div>
+
+    </div>
+
+    <!-- Contract source code info -->
+    <div style="text-align:center; padding-bottom: 2rem; color: #888;">
+        <a href="HospitalQueue.sol" target="_blank" style="color:#00adb5; text-decoration:none;">
+            <i data-lucide="file-code"></i> Solidity kodini ko'rish
+        </a>
+    </div>
+
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
